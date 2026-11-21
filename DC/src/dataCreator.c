@@ -120,12 +120,25 @@ static void logStatus(pid_t pid, int state) {
     if (localTime != NULL) {
         strftime(timeBuff, sizeof(timeBuff), "%Y-%m-%d %H:%M:%S", localTime);
     }
-    fprintf(logFile, "[%s]: DC [%d] MSG SENT Status %d (%s)\n",
+    fprintf(logFile, "[%s]: DC [%d] MSG SENT; Status %d (%s)\n",
             timeBuff, (int)pid, state, getStatusDescription(state));
     fclose(logFile);
 }
 
 int main() {
+    struct sigaction sa = {0};
+    sa.sa_handler = handleSignal;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(SIGHUP, &sa, NULL);
+    sigaction(SIGINT, &sa, NULL);
+    sigaction(SIGTERM, &sa, NULL);
+
+    initRandom();
+    pid_t myPid = getpid();
+    key_t msgKey = ftok(FTOK_PATH, HOOCH_KEY_ID);
+
+    
 
     // Call msgTime(), int returned is num seconds to sleep.
     // Call msgActual(), int returned is status to communicate to DR.
