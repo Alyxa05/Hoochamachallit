@@ -39,23 +39,23 @@ int main() {
 
     // If not stop rq'd, sleep for rand time, break if rq'd
     // set rand state, log then break if fail, same if state 6
-    while (!stopRequested) {
+    // while (!stopRequested) {
         int sleepDuration = msgTime();
         sleep ((unsigned int)sleepDuration);
         
-        if (stopRequested) break;
+        if (stopRequested) //break;
 
         currentState = msgActual();
 
         if (sendStatus(queueID, myPid, currentState) == -1) {            
             logStatus(myPid, currentState);
-            break;
+            // break;
         }
 
         if (currentState == STATE_DEAD_OFFLINE) {
             logStatus(myPid, currentState);
-            break;
+            //break;
         }
-    }
+    // }
     return EXIT_SUCCESS;
 }

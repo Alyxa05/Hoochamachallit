@@ -7,7 +7,7 @@
 
 #define LOG_FILE_PATH "/tmp/DC.log"
 #define QUEUE_WAIT_SEC 10
-#define FTOK_PATH "../../DR/src"
+#define FTOK_PATH "../../DR/bin"
 
 // Prototpes
 static void handleSignal(int sigNum);
