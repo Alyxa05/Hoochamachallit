@@ -90,7 +90,15 @@ static int waitForMessageQueue(key_t msgKey) {
 * Returns    : None
 */
 static int sendStatus(int queueID, pid_t pid, int state) {
+    MachineMsg msg;
+    msg.mtype = 1;
+    msg.machinePid = pid;
+    msg.state = state;
 
+    size_t payloadSize = sizeof(MachineMsg) - sizeof(long);
+
+    if (msgsnd(queueID, &msg, payloadSize,0) == -1) return -1;
+    else return 0;
 }
 
 /*
