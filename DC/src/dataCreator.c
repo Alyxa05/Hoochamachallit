@@ -138,6 +138,13 @@ int main() {
     pid_t myPid = getpid();
     key_t msgKey = ftok(FTOK_PATH, HOOCH_KEY_ID);
 
+    if (msgKey == -1) return EXIT_FAILURE;
+    int queueID = waitForMessageQueue(msgKey);
+    if (queueID == -1) return EXIT_SUCCESS;
+
+    int currentState = STATE_GOOD;
+    if (sendStatus(queueID, myPid, currentState) == -1) return EXIT_FAILURE;
+
     
 
     // Call msgTime(), int returned is num seconds to sleep.
