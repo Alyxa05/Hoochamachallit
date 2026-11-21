@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <time.h>
 #include <sys/types.h>
+#include <signal.h>
 #include <sys/ipc.h>
 #include <sys/msg.h>
 #include <sys/shm.h>
@@ -70,7 +71,14 @@ static const char* getStatusDescription(int state) {
 * Returns    : None
 */
 static int waitForMessageQueue(key_t msgKey) {
+    int queueID = -1;
 
+    while (!stopRequested) {
+        queueID = msgget(msgKey, 0);
+        if (queueID != -1) return queueID;
+        sleep(QUEUE_WAIT_SEC);
+    }
+    return -1;
 }
 
 /*
@@ -94,20 +102,15 @@ static int sendStatus(int queueID, pid_t pid, int state) {
 * Returns    : None
 */
 static void logStatus(pid_t pid, int state) {
+    FILE* logFile = fopen(LOG_FILE_PATH, "a");
+    if (logFile == NULL) return;
+    
 
 }
 
 int main() {
 
-    if (!msgID) {
-        loop();
-    }
-    else
-    {
-        
-    }
     // Call msgTime(), int returned is num seconds to sleep.
     // Call msgActual(), int returned is status to communicate to DR.
     // If msgActual() returns 0, send message, then exit.
-    msgsnd(mid, &(MachineMsg){0}, sizeof(aMessage), 0);
 }
