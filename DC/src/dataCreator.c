@@ -25,8 +25,66 @@
  */
 
 static volatile sig_atomic_t stopRequested = 0;
+/*
+* Function   : handleSignal
+* Desctiption:
+*   Signal handler for graceful termination.
+* Parameters :
+*   int sigNum - Recieved signal
+* Returns    : None
+*/
+static void handleSignal(int sigNum) {
+    (void)sigNum;
+    stopRequested = 1;
+}
 
+/*
+* Function   : handleSignal
+* Desctiption:
+*   Signal handler for graceful termination.
+* Parameters :
+*   int sigNum - Recieved signal
+* Returns    : None
+*/
+static const char* getStatusDescription(int state) {
 
+}
+
+/*
+* Function   : handleSignal
+* Desctiption:
+*   Signal handler for graceful termination.
+* Parameters :
+*   int sigNum - Recieved signal
+* Returns    : None
+*/
+static int waitForMessageQueue(key_t msgKey) {
+
+}
+
+/*
+* Function   : handleSignal
+* Desctiption:
+*   Signal handler for graceful termination.
+* Parameters :
+*   int sigNum - Recieved signal
+* Returns    : None
+*/
+static int sendStatus(int queueID, pid_t pid, int state) {
+
+}
+
+/*
+* Function   : handleSignal
+* Desctiption:
+*   Signal handler for graceful termination.
+* Parameters :
+*   int sigNum - Recieved signal
+* Returns    : None
+*/
+static void logStatus(pid_t pid, int state) {
+
+}
 
 int main() {
 
