@@ -3,6 +3,7 @@
 #include <unistd.h>
 #include <sys/ipc.h>
 #include "dc_helpers.c"
+#include "rand.c"
 
 /*
 * File         : dataCreator.c

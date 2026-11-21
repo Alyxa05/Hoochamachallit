@@ -14,7 +14,6 @@
 *   Contains all rand operations for security
 */
 
-
 /*
 * Function    : initRandom
 * Description :
