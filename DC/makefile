@@ -1,12 +1,12 @@
 #makefile for dataCreator
-CC = gcc
+CCompiler = gcc
 CFLAGS = -Wall -Wextra -I../Common/inc -Iinc
 
 SRC = src
 INC = inc
 OBJ = obj
 
-TARGETPROGRAM = ../DC/dataCreator
+TARGETPROGRAM = ../DC/bin/dataCreator
 
 SOURCES = $(SRC)/dataCreator.c
 HEADERS = $(INC)/DC.h ../Common/inc/hooch.h
@@ -14,12 +14,12 @@ OBJECTS = $(OBJ)/dataCreator.o
 
 
 $(TARGETPROGRAM): $(OBJECTS)
-	$(CC) $(CFLAGS) -o $(TARGETPROGRAM) $(OBJECTS)
+	$(CCompiler) $(CFLAGS) -o $(TARGETPROGRAM) $(OBJECTS)
 
 
 #compilation of the object files
 $(OBJ)/dataCreator.o: $(SOURCES) $(HEADERS)
-	$(CC) $(CFLAGS) -I$(HEADERS) -c $(SOURCES) -o $(OBJECTS)
+	$(CCompiler) $(CFLAGS) -c $(SOURCES) -o $(OBJECTS)
 
 clean:
 	rm -rf obj bin
