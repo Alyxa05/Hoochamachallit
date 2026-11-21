@@ -144,8 +144,8 @@ int main() {
 
     int currentState = STATE_GOOD;
     if (sendStatus(queueID, myPid, currentState) == -1) return EXIT_FAILURE;
+    logStatus(myPid, currentState);
 
-    
 
     // Call msgTime(), int returned is num seconds to sleep.
     // Call msgActual(), int returned is status to communicate to DR.
