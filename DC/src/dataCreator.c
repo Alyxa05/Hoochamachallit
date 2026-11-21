@@ -39,15 +39,26 @@ static void handleSignal(int sigNum) {
 }
 
 /*
-* Function   : handleSignal
+* Function   : getStatusDescripton
 * Desctiption:
-*   Signal handler for graceful termination.
+*   Maps Status codes to human readable string
 * Parameters :
-*   int sigNum - Recieved signal
-* Returns    : None
+*   int state - Status code
+* Returns    :
+*   const char* - Status descrtiption
 */
 static const char* getStatusDescription(int state) {
-
+    switch (state)
+    {
+        case STATE_GOOD: return "Clear Skies";
+        case STATE_HYDRAULIC_BAD: return "Hydraulic Pressure Fault";
+        case STATE_SAFETY_BAD: return "Safety Button Fault";
+        case STATE_NO_STUFF: return "No Raw Materials";
+        case STATE_TOO_HOT: return "Temperature Out Of Range";
+        case STATE_HUMAN_OOPS: return "Operator Error";
+        case STATE_DEAD_OFFLINE: return "Machine Off-line";
+        default: return "Unknown Status";
+    }
 }
 
 /*
