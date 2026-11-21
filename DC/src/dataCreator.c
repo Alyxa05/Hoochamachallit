@@ -105,7 +105,16 @@ static void logStatus(pid_t pid, int state) {
     FILE* logFile = fopen(LOG_FILE_PATH, "a");
     if (logFile == NULL) return;
     
+    time_t now = time(NULL);
+    struct tm* localTime = localtime(&now);
+    char timeBuff[32] = {0};
 
+    if (localTime != NULL) {
+        strftime(timeBuff, sizeof(timeBuff), "%Y-%m-%d %H:%M:%S", localTime);
+    }
+    fprintf(logFile, "[%s]: DC [%d] MSG SENT Status %d (%s)\n",
+            timeBuff, (int)pid, state, getStatusDescription(state));
+    fclose(logFile);
 }
 
 int main() {
