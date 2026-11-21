@@ -106,8 +106,9 @@ static int sendStatus(int queueID, pid_t pid, int state) {
 * Desctiption:
 *   Signal handler for graceful termination.
 * Parameters :
-*   int sigNum - Recieved signal
-* Returns    : None
+*   
+* Returns    :
+*   Null - Die if no logFile.
 */
 static void logStatus(pid_t pid, int state) {
     FILE* logFile = fopen(LOG_FILE_PATH, "a");
@@ -138,6 +139,8 @@ int main() {
     pid_t myPid = getpid();
     key_t msgKey = ftok(FTOK_PATH, HOOCH_KEY_ID);
 
+    // Die if no key, wait for queue, then die if no
+    // queue after waiting
     if (msgKey == -1) return EXIT_FAILURE;
     int queueID = waitForMessageQueue(msgKey);
     if (queueID == -1) return EXIT_SUCCESS;
@@ -146,8 +149,25 @@ int main() {
     if (sendStatus(queueID, myPid, currentState) == -1) return EXIT_FAILURE;
     logStatus(myPid, currentState);
 
+    // If not stop rq'd, sleep for rand time, break if rq'd
+    // set rand state, log then break if fail, same if state 6
+    while (!stopRequested) {
+        int sleepDuration = msgTime();
+        sleep ((unsigned int)sleepDuration);
+        
+        if (stopRequested) break;
 
-    // Call msgTime(), int returned is num seconds to sleep.
-    // Call msgActual(), int returned is status to communicate to DR.
-    // If msgActual() returns 0, send message, then exit.
+        currentState = msgActual();
+
+        if (sendStatus(queueID, myPid, currentState) == -1) {            
+            logStatus(myPid, currentState);
+            break;
+        }
+
+        if (currentState == STATE_DEAD_OFFLINE) {
+            logStatus(myPid, currentState);
+            break;
+        }
+    }
+    return EXIT_SUCCESS;
 }
