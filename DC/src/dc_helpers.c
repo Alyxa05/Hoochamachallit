@@ -5,8 +5,18 @@
 #include <sys/msg.h>
 #include "../../Common/inc/hooch.h"
 #include "../inc/DC.h"
-
-
+/*
+* File         :
+*   dc_helpers.c
+* Project      :
+*   Hoochamacallit
+* Programmers  :
+*   Alyx Deland, Josh Ducharme-Baribeau, Erik Vankooy
+* First Version:
+*   21/11/2026
+* Description  :
+*   Contains dataCreator functions
+*/
 
 static volatile sig_atomic_t stopRequested = 0;
 /*

@@ -1,25 +1,28 @@
+#makefile for dataCreator
 CC = gcc
 CFLAGS = -Wall -Wextra -I../Common/inc -Iinc
 
-TARGET = bin/datacreator
-SRC = src/dataCreator.c src/rand.c
-OBJ = obj/dataCreator.o obj/rand.o
+SRC = src
+INC = inc
+OBJ = obj
 
-all: $(TARGET)
+TARGETPROGRAM = ../DC/dataCreator
 
-$(TARGET): $(OBJ)
-	mkdir -p bin
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
+SOURCES = $(SRC)/dataCreator.c
+HEADERS = $(INC)/DC.h ../Common/inc/hooch.h
+OBJECTS = $(OBJ)/dataCreator.o
 
-obj/dataCreator.o: src/dataCreator.c src/dc_helpers.c inc/DC.h ../Common/inc/hooch.h
-	mkdir -p obj
-	$(CC) $(CFLAGS) -c -o $@ src/dataCreator.c
 
-obj/rand.o: src/rand.c
-	mkdir -p obj
-	$(CC) $(CFLAGS) -c -o $@ src/rand.c
+$(TARGETPROGRAM): $(OBJECTS)
+	$(CC) $(CFLAGS) -o $(TARGETPROGRAM) $(OBJECTS)
+
+
+#compilation of the object files
+$(OBJ)/dataCreator.o: $(SOURCES) $(HEADERS)
+	$(CC) $(CFLAGS) -I$(HEADERS) -c $(SOURCES) -o $(OBJECTS)
 
 clean:
 	rm -rf obj bin
+	rm -f ../DR/dataCreator
 
 .PHONY: all clean
