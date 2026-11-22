@@ -8,11 +8,11 @@ SRC = src
 INC = inc
 OBJ = obj
 
-TARGETPROGRAM = ../DR/datacorruptor
+TARGETPROGRAM = ../DR/dataCorruptor
 
-SOURCES = $(SRC)/datacorruptor.c 
-HEADERS = $(INC)/datacorruptor.h ../Common/inc/hooch.h
-OBJECTS = $(OBJ)/datacorruptor.o
+SOURCES = $(SRC)/dataCorruptor.c 
+HEADERS = $(INC)/dataCorruptor.h ../Common/inc/hooch.h
+OBJECTS = $(OBJ)/dataCorruptor.o
 
 
 $(TARGETPROGRAM): $(OBJECTS)
@@ -20,10 +20,10 @@ $(TARGETPROGRAM): $(OBJECTS)
 
 
 #compilation of the object files
-$(OBJ)/datacorruptor.o: $(SOURCES) $(HEADERS)
-	$(CCOMPILER) $(CFLAGS) -I$(HEADERS) -c $(SOURCES) -o $(OBJECTS)
+$(OBJ)/dataCorruptor.o: $(SOURCES) $(HEADERS)
+	$(CCOMPILER) $(CFLAGS) -c $(SOURCES) -o $(OBJECTS)
 
 
 clean:
 	rm -f ./obj/*.o 
-	rm -f ../DR/datacorruptor
+	rm -f ../DR/dataCorruptor
