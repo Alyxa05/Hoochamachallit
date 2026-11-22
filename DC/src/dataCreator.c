@@ -43,7 +43,8 @@ int main() {
     while (!stopRequested) {
         int sleepDuration = msgTime();
         sleep ((unsigned int)sleepDuration);
-        
+
+        if (queueID == -1) return EXIT_SUCCESS;
         if (stopRequested) break;
 
         currentState = msgActual();
